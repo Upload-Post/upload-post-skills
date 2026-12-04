@@ -14,8 +14,13 @@ A skill for AI agents (Claude Code, Clawdbot, etc.) to upload content to social 
 | X (Twitter) | ✓ | ✓ | ✓ | - |
 | Threads | ✓ | ✓ | ✓ | - |
 | Pinterest | ✓ | ✓ | - | - |
-| Reddit | - | ✓ | ✓ | - |
+| Reddit | ✓ | ✓ | ✓ | - |
 | Bluesky | ✓ | ✓ | ✓ | - |
+| Discord | ✓ | ✓ | ✓ | - |
+| Telegram | ✓ | ✓ | ✓ | ✓ |
+| Google Business | ✓ | ✓ | ✓ | - |
+| Mastodon | ✓ | ✓ | ✓ | - |
+| WordPress | ✓ | ✓ | ✓ | - |
 
 ## Features
 
@@ -23,7 +28,9 @@ A skill for AI agents (Claude Code, Clawdbot, etc.) to upload content to social 
 - Schedule posts for later
 - Cross-post to multiple platforms simultaneously
 - FFmpeg media processing (resize, transcode, etc.)
-- Analytics retrieval
+- Analytics: account, totals across platforms, per post, audience; best time to post
+- Retry, edit, delete and repost published posts
+- List and answer comments
 - Upload history tracking
 
 ## Installation
