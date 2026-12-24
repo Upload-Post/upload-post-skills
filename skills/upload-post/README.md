@@ -32,7 +32,7 @@ A skill for AI agents (Claude Code, Clawdbot, etc.) to upload content to social 
 - Retry, edit, delete and repost published posts
 - List and answer comments; DMs on Instagram, WhatsApp, Messenger and Bluesky
 - Comment-to-DM and auto-reply rules
-- Ads on X, TikTok, Pinterest and ChatGPT, created paused
+- Ads on X, LinkedIn, TikTok, Pinterest and ChatGPT, created paused
 - Upload history tracking
 
 ## Installation

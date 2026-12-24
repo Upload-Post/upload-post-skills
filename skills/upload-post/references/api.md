@@ -40,7 +40,7 @@ Every endpoint group in one file. Read only the section you need: list them with
 | `/uploadposts/webhooks/subscriptions` | GET / POST | Extra webhook destinations with their own events (not generally available yet) |
 | `/uploadposts/teams/roles` · `/teams/members` · `/teams/audit` | GET | Team roles, members and activity log |
 | `/uploadposts/approvals` | GET | Posts waiting for approval (not generally available yet) |
-| `/uploadposts/ads/<platform>/*` | GET / POST / PATCH / DELETE | Ads on `tiktok`, `pinterest`, `chatgpt` and `x`: connect link or accounts, boost, campaigns, metrics |
+| `/uploadposts/ads/<platform>/*` | GET / POST / PATCH / DELETE | Ads on `tiktok`, `pinterest`, `chatgpt`, `x` and `linkedin`: connect link or accounts, boost, campaigns, metrics |
 | `/uploadposts/reddit/detailed-posts` | GET | Get Reddit posts with media |
 | `/uploadposts/ffmpeg/jobs/upload` | POST | Start an FFmpeg job |
 | `/uploadposts/ffmpeg/jobs/<job_id>` | GET | FFmpeg job status |
@@ -561,13 +561,13 @@ Team members act on the owner's account with the header `X-Act-As-User: <owner e
 
 ## Ads
 
-Run ads with the same API key on the ad account the user connected: **TikTok Ads** (`/uploadposts/ads/tiktok`, [docs](https://docs.upload-post.com/api/tiktok-ads)), **Pinterest Ads** (`/uploadposts/ads/pinterest`, [docs](https://docs.upload-post.com/api/pinterest-ads)), **ChatGPT Ads** (`/uploadposts/ads/chatgpt`, [docs](https://docs.upload-post.com/api/chatgpt-ads)) and **X Ads** (`/uploadposts/ads/x`, [docs](https://docs.upload-post.com/api/x-ads)). With the MCP server: `tiktok_ads_read` / `manage_tiktok_ads`, `pinterest_ads_read` / `manage_pinterest_ads`, `chatgpt_ads_read` / `manage_chatgpt_ads` and `x_ads_read` / `manage_x_ads`.
+Run ads with the same API key on the ad account the user connected: **TikTok Ads** (`/uploadposts/ads/tiktok`, [docs](https://docs.upload-post.com/api/tiktok-ads)), **Pinterest Ads** (`/uploadposts/ads/pinterest`, [docs](https://docs.upload-post.com/api/pinterest-ads)), **ChatGPT Ads** (`/uploadposts/ads/chatgpt`, [docs](https://docs.upload-post.com/api/chatgpt-ads)), **X Ads** (`/uploadposts/ads/x`, [docs](https://docs.upload-post.com/api/x-ads)) and **LinkedIn Ads** (`/uploadposts/ads/linkedin`, [docs](https://docs.upload-post.com/api/linkedin-ads)). With the MCP server: `tiktok_ads_read` / `manage_tiktok_ads`, `pinterest_ads_read` / `manage_pinterest_ads`, `chatgpt_ads_read` / `manage_chatgpt_ads`, `x_ads_read` / `manage_x_ads` and `linkedin_ads_read` / `manage_linkedin_ads`.
 
 - The platform charges the ad spend to the user's own ad account; Upload-Post never does.
-- Campaigns and ads are created paused unless the request says otherwise. Turning one on spends the user's money: show the budget, dates and targeting, and get a yes first.
+- Campaigns and ads are created paused (on LinkedIn, as drafts) unless the request says otherwise. Turning one on spends the user's money: show the budget, dates and targeting, and get a yes first.
 - `GET /uploadposts/ads/<platform>/accounts` lists the connected ad accounts. `404` = none connected.
 
-Boosting a post on X, step by step (API and MCP): [references/x-ads.md](x-ads.md).
+Boosting a post, step by step (API and MCP): on X, [references/x-ads.md](x-ads.md); on a LinkedIn Page, [references/linkedin-ads.md](linkedin-ads.md).
 
 ## Platform-Specific Parameters
 
