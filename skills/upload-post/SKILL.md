@@ -1,8 +1,8 @@
 ---
 name: upload-post
-description: "Publish and schedule content to 15+ social platforms through one Upload-Post API call: TikTok, Instagram, YouTube, LinkedIn, Facebook, X, Threads, Pinterest, Bluesky, Discord, Telegram, Mastodon, WordPress, Google Business Profile and more. Use when posting or scheduling videos, photo carousels, text or documents across several platforms at once, checking upload status, retrying, editing or deleting published posts, answering comments and DMs (Instagram, WhatsApp, Messenger, Bluesky), setting up comment-to-DM automations, finding the best time to post, pulling analytics, or running ads (X, LinkedIn, TikTok, Pinterest, ChatGPT)."
+description: "Publish and schedule content to 15+ social platforms through one Upload-Post API call: TikTok, Instagram, YouTube, LinkedIn, Facebook, X, Threads, Pinterest, Bluesky, Discord, Telegram, Mastodon, WordPress, Google Business Profile and more. Use when posting or scheduling videos, photo carousels, text or documents across several platforms at once, checking upload status, retrying, editing or deleting published posts, answering comments and DMs (Instagram, WhatsApp, Messenger, Bluesky), setting up comment-to-DM automations, finding the best time to post, pulling analytics, or running ads (Meta, X, LinkedIn, TikTok, Pinterest, ChatGPT)."
 allowed-tools: Read, Write, Bash(curl:*), Bash(jq:*)
-version: "1.5.0"
+version: "1.6.0"
 author: Upload-Post <support@upload-post.com>
 license: MIT
 compatibility: "Works in Claude Code, OpenClaw and any agent runtime supporting the Agent Skills spec. Requires curl on PATH and the UPLOAD_POST_API_KEY environment variable (optionally UPLOAD_POST_PROFILE). No local media tooling needed — uploads are server-side."
@@ -146,7 +146,7 @@ The `user` parameter in all endpoints refers to your **profile name** (not usern
 | `/uploadposts/autodms/rules` | GET / POST | Account-wide comment-to-DM and auto-reply rules |
 | `/uploadposts/threads/*` | GET | Threads mentions, keyword search and public profiles |
 | `/uploadposts/queue/settings` | GET / POST | Posting queue (`slots: "auto"` = best times) |
-| `/uploadposts/ads/<platform>/*` | GET / POST / PATCH / DELETE | Ads on `x`, `linkedin`, `tiktok`, `pinterest` and `chatgpt` |
+| `/uploadposts/ads/<platform>/*` | GET / POST / PATCH / DELETE | Ads on `meta` (Facebook and Instagram), `x`, `linkedin`, `tiktok`, `pinterest` and `chatgpt` |
 | `/uploadposts/users/notifications` | GET / POST | Webhook URL and events |
 | `/uploadposts/ffmpeg/jobs/upload` | POST | Process media with FFmpeg |
 | `/uploadposts/ffmpeg/jobs/<job_id>` | GET | FFmpeg job status and result links |
@@ -480,19 +480,20 @@ on TikTok, YouTube, Threads and Bluesky. Fields and limits per network:
 
 ## Ads
 
-Run ads with the same key on the ad account the user connected: X, LinkedIn, TikTok, Pinterest
-and ChatGPT. The platform bills the ad spend to that account; Upload-Post never does. Campaigns
-and ads are created paused (on LinkedIn, as drafts), and turning one on spends the user's money
-(see *Ask First*).
+Run ads with the same key on the ad account the user connected: Meta (Facebook and Instagram),
+X, LinkedIn, TikTok, Pinterest and ChatGPT. The platform bills the ad spend to that account;
+Upload-Post never does. Campaigns and ads are created paused (on LinkedIn, as drafts), and
+turning one on spends the user's money (see *Ask First*).
 
 ```bash
-# Which ad accounts are connected? 404 = none yet
+# Which ad accounts are connected? An empty list or 404 = none yet
 curl "https://api.upload-post.com/api/uploadposts/ads/x/accounts" \
   -H "Authorization: Apikey $UPLOAD_POST_API_KEY"
 ```
 
-Boosting a post, step by step: on X, [references/x-ads.md](references/x-ads.md); on a LinkedIn
-Page, [references/linkedin-ads.md](references/linkedin-ads.md). Other networks:
+Boosting a post, step by step: on Facebook or Instagram,
+[references/meta-ads.md](references/meta-ads.md); on X, [references/x-ads.md](references/x-ads.md);
+on a LinkedIn Page, [references/linkedin-ads.md](references/linkedin-ads.md). Other networks:
 [TikTok](https://docs.upload-post.com/api/tiktok-ads),
 [Pinterest](https://docs.upload-post.com/api/pinterest-ads),
 [ChatGPT](https://docs.upload-post.com/api/chatgpt-ads).
