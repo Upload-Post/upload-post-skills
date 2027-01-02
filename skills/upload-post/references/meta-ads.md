@@ -27,6 +27,8 @@ curl "$M/accounts" -H "$AUTH"
 # 2. Find the post: the Page, then the posts Meta lets you promote (use boost_post_id)
 curl "$M/pages" -H "$AUTH"
 curl "$M/pages/123456789/posts?eligible_only=true" -H "$AUTH"
+#    Instagram: the feed posts and reels of the account linked to that Page
+curl "$M/pages/123456789/posts?platform=instagram&eligible_only=true" -H "$AUTH"
 
 # 3. Optional: ids of the interests to target
 curl -G "$M/targeting/interests" -H "$AUTH" --data-urlencode 'q=cooking'
@@ -58,7 +60,7 @@ curl "$M/insights?object_id=601&breakdown=age_gender" -H "$AUTH"
 curl -X POST "$M/campaigns/601/pause" -H "$AUTH"
 ```
 
-- **An Instagram post**: `"platform": "instagram"`, `post_id` is its numeric media id and `page_id`, required, the Facebook Page linked to that account.
+- **An Instagram post**: `"platform": "instagram"`, `post_id` is its `boost_post_id` from `GET /pages/<page_id>/posts?platform=instagram` (the media id) and `page_id`, required, that same Page. `instagram_user_id`, also in that answer, is optional. `400 instagram_not_linked` means the Page has no Instagram professional account linked; `403 meta_permission_denied`, that the connection has no Instagram permission: connect Meta Ads again and keep it.
 - `goal` is `engagement` by default; also `traffic`, `awareness` and `video_views`. `traffic` needs, on Facebook, a post that links to a website and, on Instagram, `link_url`, with an optional `call_to_action` (`LEARN_MORE` by default). Both fields are only for Instagram: a Facebook post keeps its own link.
 - `schedule` dates are days in the ad account's time zone; `start_time` and `end_time` take ISO 8601 instead. A daily budget has to run at least 24 hours.
 - `targeting`: `countries` (required, up to 25), `age_min` and `age_max` (13-65), `gender` `all|male|female`, `interests` `[{"id": "...", "name": "..."}]` (up to 50), `publisher_platforms` (`facebook`, `instagram`, `audience_network`, `messenger`; Meta chooses without it) and `advantage_audience`: `true` lets Meta go beyond the audience (then `age_min` is 18-25 and `age_max` 65).
@@ -78,7 +80,7 @@ curl -X POST "$M/campaigns/601/pause" -H "$AUTH"
 The same steps with the tools `meta_ads_read` and `manage_meta_ads`:
 
 1. `meta_ads_read` `{"action": "accounts"}`. With none connected, `manage_meta_ads` `{"action": "connect"}` returns the `authorize_url` the user opens.
-2. `meta_ads_read` `{"action": "pages"}`, then `{"action": "page_posts", "page_id": "123456789", "params": {"eligible_only": true}}`.
-3. `manage_meta_ads` `{"action": "boost", "params": {"platform": "facebook", "post_id": "123456789_987654321", "budget": {"amount": 10, "type": "daily"}, "schedule": {"start_date": "2027-02-01", "end_date": "2027-02-08"}, "targeting": {"countries": ["ES"]}, "dsa_beneficiary": "Example SL", "dsa_payor": "Example SL"}}`.
+2. `meta_ads_read` `{"action": "pages"}`, then `{"action": "page_posts", "page_id": "123456789", "params": {"eligible_only": true}}`. For an Instagram post add `"platform": "instagram"` to those `params`.
+3. `manage_meta_ads` `{"action": "boost", "params": {"platform": "facebook", "post_id": "123456789_987654321", "budget": {"amount": 10, "type": "daily"}, "schedule": {"start_date": "2027-02-01", "end_date": "2027-02-08"}, "targeting": {"countries": ["ES"]}, "dsa_beneficiary": "Example SL", "dsa_payor": "Example SL"}}`. For an Instagram post, `"platform": "instagram"` and also `"page_id": "123456789"`.
 4. After the user approves: `{"action": "resume_campaign", "campaign_id": "601"}`, `{"action": "resume_adset", "adset_id": "701"}` and `{"action": "resume_ad", "ad_id": "901"}`. Outside ChatGPT the first call returns a preview; repeat it with `"confirmed": true` once they agree.
 5. `meta_ads_read` `{"action": "insights", "params": {"object_id": "601", "breakdown": "age_gender"}}`.

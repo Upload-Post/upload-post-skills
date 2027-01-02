@@ -2,7 +2,7 @@
 name: upload-post
 description: "Publish and schedule content to 15+ social platforms through one Upload-Post API call: TikTok, Instagram, YouTube, LinkedIn, Facebook, X, Threads, Pinterest, Bluesky, Discord, Telegram, Mastodon, WordPress, Google Business Profile and more. Use when posting or scheduling videos, photo carousels, text or documents across several platforms at once, checking upload status, retrying, editing or deleting published posts, answering comments and DMs (Instagram, WhatsApp, Messenger, Bluesky), setting up comment-to-DM automations, finding the best time to post, pulling analytics, or running ads (Meta, X, LinkedIn, TikTok, Pinterest, ChatGPT)."
 allowed-tools: Read, Write, Bash(curl:*), Bash(jq:*)
-version: "1.6.0"
+version: "1.7.0"
 author: Upload-Post <support@upload-post.com>
 license: MIT
 compatibility: "Works in Claude Code, OpenClaw and any agent runtime supporting the Agent Skills spec. Requires curl on PATH and the UPLOAD_POST_API_KEY environment variable (optionally UPLOAD_POST_PROFILE). No local media tooling needed — uploads are server-side."
